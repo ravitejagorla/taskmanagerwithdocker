@@ -126,3 +126,19 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Celery Configuration
+
+CELERY_BROKER_URL = (
+    f"redis://{config('REDIS_HOST', default='localhost')}:"
+    f"{config('REDIS_PORT', default=6379)}/1"
+)
+
+CELERY_RESULT_BACKEND = (
+    f"redis://{config('REDIS_HOST', default='localhost')}:"
+    f"{config('REDIS_PORT', default=6379)}/2"
+)
+
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_RESULT_SERIALIZER = 'json'
