@@ -1,5 +1,4 @@
 services:
-
   django:
     build: .
     container_name: task-manager
@@ -9,6 +8,9 @@ services:
       - .:/app
     depends_on:
       - redis
+      - db
+    env_file:
+      - .env
     environment:
       REDIS_HOST: redis
       REDIS_PORT: 6379
@@ -18,3 +20,19 @@ services:
     container_name: task-manager-redis
     ports:
       - "6379:6379"
+
+  db:
+    image: postgres:18
+    container_name: task-manager-db
+    restart: always
+    environment:
+      POSTGRES_DB: task_manager
+      POSTGRES_USER: ravitejagorla
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
